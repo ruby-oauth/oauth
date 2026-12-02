@@ -3,7 +3,6 @@
 require "oauth/request_proxy/base"
 require "curb"
 require "uri"
-require "cgi"
 
 module OAuth
   module RequestProxy
@@ -39,7 +38,7 @@ module OAuth
 
         def query_parameters
           query = URI.parse(request.url).query
-          (query ? CGI.parse(query) : {})
+          (query ? OAuth::Helper.parse_query(query) : {})
         end
 
         def post_parameters

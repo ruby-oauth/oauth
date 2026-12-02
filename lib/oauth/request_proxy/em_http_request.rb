@@ -2,7 +2,6 @@
 
 require "oauth/request_proxy/base"
 require "oauth/optional"
-require "cgi"
 
 if OAuth::Optional.em_http_available?
   module OAuth
@@ -43,16 +42,16 @@ if OAuth::Optional.em_http_available?
             hash_quer = if quer.respond_to?(:merge)
               quer
             else
-              CGI.parse(quer.to_s)
+              OAuth::Helper.parse_query(quer.to_s)
             end
-            CGI.parse(request.conn.query.to_s).merge(hash_quer)
+            OAuth::Helper.parse_query(request.conn.query.to_s).merge(hash_quer)
           end
 
           def post_parameters
             headers = request.req[:head] || {}
             form_encoded = headers["Content-Type"].to_s.downcase.start_with?("application/x-www-form-urlencoded")
             if %w[POST PUT].include?(method) && form_encoded
-              CGI.parse(request.normalize_body(request.req[:body]).to_s)
+              OAuth::Helper.parse_query(request.normalize_body(request.req[:body]).to_s)
             else
               {}
             end

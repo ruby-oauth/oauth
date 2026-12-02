@@ -3,7 +3,6 @@
 require "oauth/request_proxy/base"
 require "net/http"
 require "uri"
-require "cgi"
 
 module OAuth
   module RequestProxy
@@ -35,7 +34,7 @@ module OAuth
           private
 
           def all_parameters
-            request_params = CGI.parse(query_string)
+            request_params = OAuth::Helper.parse_query(query_string)
             # request_params.each{|k,v| request_params[k] = [nil] if v == []}
 
             options[:parameters]&.each do |k, v|
