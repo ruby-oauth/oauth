@@ -47,6 +47,30 @@ module OAuth
       decoded
     end
 
+    # Same as CGI.parse, which Ruby 4.0 no longer ships.
+    # @api private
+    def parse_query(query)
+      params = {}
+      query.split(/[&;]/).each do |pair|
+        key, value = pair.split("=", 2).map { |part| form_unescape(part) }
+        next unless key
+
+        values = (params[key] ||= [])
+        values.push(value) if value
+      end
+      params.default = [].freeze
+      params
+    end
+
+    # Same as CGI.unescape: unlike #unescape, "+" decodes to a space.
+    # @api private
+    def form_unescape(string)
+      decoded = string.tr("+", " ").b
+      decoded.gsub!(/(?:%[0-9a-fA-F]{2})+/) { |match| [match.delete("%")].pack("H*") }
+      decoded.force_encoding(Encoding::UTF_8)
+      decoded.valid_encoding? ? decoded : decoded.force_encoding(string.encoding)
+    end
+
     # Generate a random key of up to +size+ bytes. The value returned is Base64 encoded with non-word
     # characters removed.
     def generate_key(size = 32)

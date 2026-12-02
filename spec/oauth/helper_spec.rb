@@ -161,4 +161,25 @@ RSpec.describe OAuth::Helper do
       end
     end
   end
+
+  describe "::parse_query" do
+    it "parses like CGI.parse" do
+      params = described_class.parse_query("a=1&a=2;b&c=&d=e+f%2Bg")
+      expect(params).to eq("a" => %w[1 2], "b" => [], "c" => [""], "d" => ["e f+g"])
+      expect(params["missing"]).to be_empty.and be_frozen
+    end
+
+    [
+      "", "a", "=b", "a==b", "&&a=1;;", "k=%zz&l=%", "k=%c3%a9", "k=%E9", "k=%E9".b, "k=%C3%A9".b
+    ].each do |query|
+      it "matches CGI.parse for #{query.inspect} (#{query.encoding})" do
+        skip("CGI.parse is not available") unless defined?(CGI) && CGI.respond_to?(:parse)
+        expected = CGI.parse(query)
+        actual = described_class.parse_query(query)
+
+        expect(actual).to eq(expected)
+        expect(actual.values.flatten.map(&:encoding)).to eq(expected.values.flatten.map(&:encoding))
+      end
+    end
+  end
 end
