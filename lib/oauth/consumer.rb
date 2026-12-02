@@ -5,7 +5,7 @@ require "net/https"
 require "oauth/oauth"
 require "oauth/client/net_http"
 require "oauth/errors"
-require "cgi"
+require "oauth/helper"
 
 module OAuth
   # Consumer credentials and request configuration for OAuth 1.0 / 1.0a flows.
@@ -320,7 +320,7 @@ module OAuth
           # symbolize keys
           # TODO this could be considered unexpected behavior; symbols or not?
           # TODO this also drops subsequent values from multi-valued keys
-          CGI.parse(response.body).each_with_object({}) do |(k, v), h|
+          OAuth::Helper.parse_query(response.body).each_with_object({}) do |(k, v), h|
             h[k.strip.to_sym] = v.first
             h[k.strip] = v.first
           end
