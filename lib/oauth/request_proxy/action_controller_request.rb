@@ -50,7 +50,7 @@ module OAuth
         params
           .join("&").split("&")
           .reject { |s| s.match(/\A\s*\z/) }
-          .map { |p| p.split("=").map { |esc| CGI.unescape(esc) } }
+          .map { |p| p.split("=").map { |esc| OAuth::Helper.form_unescape(esc) } }
           .reject { |kv| kv[0] == "oauth_signature" }
       end
 

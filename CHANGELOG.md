@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- `OAuth::Helper.parse_query` and `OAuth::Helper.form_unescape` (`@api private`): dependency-free replacements for `CGI.parse` and `CGI.unescape` (`+` decodes to a space, malformed `%` sequences are left intact) ([#424][424] by @Tonguechaude, [#425][425] by @pboling)
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 17 project files since the last release:
@@ -37,6 +39,10 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Removed
 
 ### Fixed
+
+- Ruby 4.0 compatibility: no longer calls `CGI.parse`, which Ruby 4.0 stopped shipping. Affects `OAuth::Consumer#token_request` and the curb, em-http, net_http, rest-client and typhoeus request proxies ([#424][424] by @Tonguechaude)
+
+- ActionController request proxy now uses `OAuth::Helper.form_unescape` instead of `CGI.unescape`, so `lib/` has no remaining `CGI` usage; the CGI-independence spec now guards every `CGI.*` call, not just `CGI.parse` ([#425][425] by @pboling)
 
 ### Security
 
@@ -998,6 +1004,8 @@ All together now release
 - Moved all non-Rails functionality from the Rails plugin:
   http://code.google.com/p/oauth-plugin/
 
+[424]: https://github.com/ruby-oauth/oauth/pull/424
+[425]: https://github.com/ruby-oauth/oauth/pull/425
 [Unreleased]: https://github.com/ruby-oauth/oauth/compare/v1.1.9...HEAD
 [1.1.9]: https://github.com/ruby-oauth/oauth/compare/v1.1.8...v1.1.9
 [1.1.9t]: https://github.com/ruby-oauth/oauth/releases/tag/v1.1.9
