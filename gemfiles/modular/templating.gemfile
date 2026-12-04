@@ -10,10 +10,10 @@ if structuredmerge_remote || !tslp_dev.to_s.empty?
   # Keep one Bundler declaration so the local debugging override cannot be
   # mistaken for a second dependency declaration.
   tslp_requirements = if tslp_dev.to_s.empty?
-    ["~> 1.16", ">= 1.16.2"]
-  else
-    [{path: tslp_dev}]
-  end
+                        ["~> 1.16", ">= 1.16.2"]
+                      else
+                        [{ path: tslp_dev }]
+                      end
   gem "tree_sitter_language_pack", *tslp_requirements
 end
 
@@ -25,7 +25,8 @@ end
 
 if kettle_remote
   # Template/plugin checks for released installs.
-  gem "kettle-drift", "~> 1.0", ">= 1.0.19", require: false
+  gem "kettle-drift", "~> 1.0", ">= 1.0.21", require: false
+  gem "kettle-sponsors", "~> 1.0", ">= 1.0.0", require: false
 end
 
 # Set STRUCTUREDMERGE_DEV=/path/to/structuredmerge/ruby/gems for local development with path-based dependencies.

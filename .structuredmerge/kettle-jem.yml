@@ -473,6 +473,7 @@ git_drivers: semantic-diff
 #   - `duplicate_check` runs last, after all template writes are complete.
 plugins:
   - kettle-drift
+  - kettle-sponsors
 
 # Default merge options
 defaults:

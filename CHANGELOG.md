@@ -22,6 +22,11 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - `OAuth::Helper.parse_query` and `OAuth::Helper.form_unescape` (`@api private`): dependency-free replacements for `CGI.parse` and `CGI.unescape` (`+` decodes to a space, malformed `%` sequences are left intact) ([#424][424] by @Tonguechaude, [#425][425] by @pboling)
 
+- kettle-jem-template-20261025-001 - Duel performance regression guards: the
+  Perf workflow compares each pull request, each push to main, and, on a
+  schedule, the last release, and `rake duel` compares local changes, with
+  the benchmarks in `duel/`.
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 17 project files since the last release:
