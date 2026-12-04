@@ -264,6 +264,7 @@ repository:
 #   prefer kettle-jem-appraisals instead.
 #
 workflows:
+  duel: true
   # Default command used by generated test workflows.
   # ENV override: KJ_EXEC_CMD
   exec_cmd: kettle-test
