@@ -71,6 +71,8 @@ jobs:
           bundler: ${{ matrix.bundler }}
           bundler-cache: true
           manual-compatibility-bundle: true
+          # Preinstall the modern jar resolver before Bundler invokes JRuby install hooks.
+          pre-bundle-gems: jar-dependencies -v 0.6.2
           gem-install-retries: 7
 
       - name: "[Attempt 1] Appraisal for ${{ matrix.ruby }}@${{ matrix.appraisal }}"
@@ -86,8 +88,8 @@ jobs:
         # If bundleAppraisalAttempt1 failed, try again here; Otherwise skip.
         if: ${{ steps.bundleAppraisalAttempt1.outcome == 'failure' && !env.ACT }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log

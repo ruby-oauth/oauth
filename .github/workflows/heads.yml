@@ -77,11 +77,11 @@ jobs:
       # Effectively an automatic retry of the previous step.
       - name: "[Attempt 2] Appraisal for ${{ matrix.ruby }}@${{ matrix.appraisal }}"
         id: bundleAppraisalAttempt2
-        # If bundleAppraisalAttempt1 failed, clean lock/vendor and retry; Otherwise skip.
+        # If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.
         if: ${{ !env.ACT && steps.bundleAppraisalAttempt1.outcome == 'failure' }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log
@@ -144,11 +144,11 @@ jobs:
 
       - name: "[Attempt 2] Appraisal for ${{ matrix.ruby }}@${{ matrix.appraisal }}"
         id: bundleAppraisalAttempt2
-        # If bundleAppraisalAttempt1 failed, clean lock/vendor and retry; Otherwise skip.
+        # If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.
         if: ${{ !env.ACT && steps.bundleAppraisalAttempt1.outcome == 'failure' }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log
