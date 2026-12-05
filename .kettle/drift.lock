@@ -1,23 +1,4 @@
 {
-  "- `OAuth::Comsumer#options` hash is now handled by `snaky_hash`, which was extracted from `oauth2`\n- symbolized keys, dot-access and snake-case are now normalized": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        362,
-        371,
-        394
-      ]
-    }
-  ],
-  "- documentation (1)\n- other (3)": [
-    {
-      "file": "CHANGELOG.md",
-      "lines": [
-        31,
-        116
-      ]
-    }
-  ],
   "- ruby: \"ruby\"\nappraisal: \"current\"": [
     {
       "file": ".github/workflows/current.yml",
@@ -84,6 +65,15 @@
       ]
     }
   ],
+  "if: ${{ !env.ACT }}\nuses: Jitujoshi71/soft-fail@f7da29a0a0e5919c14e47b11370849a797a327e6 # v1.1.0": [
+    {
+      "file": ".github/workflows/heads.yml",
+      "lines": [
+        98,
+        165
+      ]
+    }
+  ],
   "modular: gemfiles/modular/injected.gemfile\naction: remove_modular_gem": [
     {
       "file": ".structuredmerge/kettle-jem.yml",
@@ -105,6 +95,15 @@
       "lines": [
         95,
         124
+      ]
+    }
+  ],
+  "run: bundle exec appraisal ${{ matrix.appraisal }} bundle exec ${{ matrix.exec_cmd }}\ncheck-name: Specs ${{ matrix.ruby }}@${{ matrix.appraisal }} (soft-fail)": [
+    {
+      "file": ".github/workflows/heads.yml",
+      "lines": [
+        101,
+        168
       ]
     }
   ],
