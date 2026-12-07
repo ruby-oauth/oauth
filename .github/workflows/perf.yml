@@ -144,7 +144,7 @@ jobs:
       - name: Setup the baseline's Ruby
         id: baseline-ruby
         if: steps.baseline.outputs.ruby != ''
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ steps.baseline.outputs.ruby }}
           # The bundle for this Ruby too, which the baseline's workers load.
@@ -161,7 +161,7 @@ jobs:
 
       # The candidate's Ruby, from its version file (the same one Duel reads)
       - name: Setup Ruby & RubyGems
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           bundler-cache: true
 
