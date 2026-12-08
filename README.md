@@ -242,6 +242,8 @@ To join the community or get help, use the RubyForum or Discord. You can send su
 
 <!-- kettle-sponsors:cards:start -->
 <a href="https://serpapi.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/serpapi.svg"><img src="https://logos.galtzo.com/assets/images/sponsors/serpapi.svg" align="top" alt="Sponsor: SerpApi"></picture></a>
+
+<sub>Create sponsorship badges for your project with [kettle-sponsors](https://github.com/kettle-dev/kettle-sponsors).</sub>
 <!-- kettle-sponsors:cards:end -->
 
 **If you're working in a company that's making significant use of ruby-oauth tools we'd
