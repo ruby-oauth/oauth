@@ -192,6 +192,7 @@ engines:
 platforms:
   - linux
   - macos
+  - windows
 
 # Ruby version policy.
 ruby:

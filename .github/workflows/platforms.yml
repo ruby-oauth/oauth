@@ -46,6 +46,12 @@ jobs:
             exec_cmd: "kettle-test"
             rubygems: latest
             bundler: latest
+          - ruby: "ruby"
+            appraisal: "current"
+            os: windows-latest
+            exec_cmd: "kettle-test"
+            rubygems: latest
+            bundler: latest
 
     steps:
       - name: Remove eMudhra roots from the macOS CA bundle
@@ -170,7 +176,17 @@ jobs:
             rspec-status-platforms-${{matrix.os}}-${{matrix.ruby}}-${{matrix.appraisal}}-
 
       - name: Tests for ${{ matrix.os }} ${{ matrix.ruby }} via ${{ matrix.exec_cmd }}
+        if: matrix.os != 'windows-latest'
         uses: Jitujoshi71/soft-fail@f7da29a0a0e5919c14e47b11370849a797a327e6 # v1.1.0
         with:
           run: bundle exec appraisal ${{ matrix.appraisal }} ${{ matrix.exec_cmd }}
           check-name: Specs ${{ matrix.os }} ${{ matrix.ruby }}@${{ matrix.appraisal }} (soft-fail)
+
+      - name: Tests for windows-latest ${{ matrix.ruby }} via ruby bin/kettle-test
+        if: matrix.os == 'windows-latest'
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/current.gemfile
+        uses: Jitujoshi71/soft-fail@f7da29a0a0e5919c14e47b11370849a797a327e6 # v1.1.0
+        with:
+          run: ruby -rbundler/setup bin/kettle-test
+          check-name: Specs windows-latest ${{ matrix.ruby }}@${{ matrix.appraisal }} (soft-fail)

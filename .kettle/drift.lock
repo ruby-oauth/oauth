@@ -1,4 +1,13 @@
 {
+  "- ruby: \"ruby\"\nappraisal: \"current\"": [
+    {
+      "file": ".github/workflows/platforms.yml",
+      "lines": [
+        43,
+        49
+      ]
+    }
+  ],
   "// Use 'forwardPorts' to make a list of ports inside the container available locally.\n// \"forwardPorts\": [],": [
     {
       "file": ".devcontainer/devcontainer.json",
@@ -47,6 +56,15 @@
       ]
     }
   ],
+  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
+    {
+      "file": ".github/workflows/platforms.yml",
+      "lines": [
+        46,
+        52
+      ]
+    }
+  ],
   "if SimpleCov::Configuration.method_defined?(:cover)\ncover \"lib/**/*.rb\", \"lib/**/*.rake\", \"exe/*.rb\"": [
     {
       "file": ".simplecov",
@@ -77,8 +95,8 @@
     {
       "file": ".github/workflows/platforms.yml",
       "lines": [
-        91,
-        120
+        97,
+        126
       ]
     }
   ],
@@ -86,8 +104,8 @@
     {
       "file": ".github/workflows/platforms.yml",
       "lines": [
-        99,
-        123
+        105,
+        129
       ]
     }
   ]
