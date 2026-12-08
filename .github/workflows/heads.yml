@@ -58,7 +58,7 @@ jobs:
 
       - name: Setup Ruby & RubyGems
         if: ${{ !env.ACT }}
-        uses: appraisal-rb/setup-ruby-flash@b04c0c9f2e443c909968abc828a0b53e77567cf9 # v2.15
+        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
         with:
           ruby-version: ${{ matrix.ruby }}
           rubygems: ${{ matrix.rubygems }}
@@ -77,11 +77,11 @@ jobs:
       # Effectively an automatic retry of the previous step.
       - name: "[Attempt 2] Appraisal for ${{ matrix.ruby }}@${{ matrix.appraisal }}"
         id: bundleAppraisalAttempt2
-        # If bundleAppraisalAttempt1 failed, clean lock/vendor and retry; Otherwise skip.
+        # If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.
         if: ${{ !env.ACT && steps.bundleAppraisalAttempt1.outcome == 'failure' }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log
@@ -127,7 +127,7 @@ jobs:
 
       - name: Setup Ruby & RubyGems
         if: ${{ !env.ACT }}
-        uses: appraisal-rb/setup-ruby-flash@b04c0c9f2e443c909968abc828a0b53e77567cf9 # v2.15
+        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
         with:
           ruby-version: ${{ matrix.ruby }}
           rubygems: ${{ matrix.rubygems }}
@@ -144,11 +144,11 @@ jobs:
 
       - name: "[Attempt 2] Appraisal for ${{ matrix.ruby }}@${{ matrix.appraisal }}"
         id: bundleAppraisalAttempt2
-        # If bundleAppraisalAttempt1 failed, clean lock/vendor and retry; Otherwise skip.
+        # If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.
         if: ${{ !env.ACT && steps.bundleAppraisalAttempt1.outcome == 'failure' }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log

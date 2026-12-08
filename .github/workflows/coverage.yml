@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Ruby & RubyGems
-        uses: appraisal-rb/setup-ruby-flash@b04c0c9f2e443c909968abc828a0b53e77567cf9 # v2.15
+        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
         with:
           ruby-version: "${{ matrix.ruby }}"
           rubygems: "${{ matrix.rubygems }}"
@@ -84,8 +84,8 @@ jobs:
         # If bundleAppraisalAttempt1 failed, try again here; Otherwise skip.
         if: ${{ steps.bundleAppraisalAttempt1.outcome == 'failure' }}
         run: |
-          rm -f gemfiles/${{ matrix.appraisal }}.gemfile.lock
           rm -rf vendor/bundle "$HOME/.bundle/cache"
+          bundle install
           bundle exec appraisal ${{ matrix.appraisal }} install
 
       - name: Restore RSpec status log

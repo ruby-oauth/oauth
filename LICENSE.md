@@ -8,64 +8,120 @@ Choose the option that best fits your use case:
 ## Copyright Notice
 
 - Copyright (c) 2007-2010 Pelle Braendgaard
+- Copyright (c) 2008-2009 Bill Kocik
+- Copyright (c) 2008 choonkeat
 - Copyright (c) 2008 Chris Mear
 - Copyright (c) 2008 Jon Crosby
+- Copyright (c) 2008 Rob Ares
+- Copyright (c) 2008 Scott Hill
 - Copyright (c) 2008-2010 Seth Fitzsimmons
+- Copyright (c) 2008 Thiago Arrais
 - Copyright (c) 2008 Tilmann Singer
 - Copyright (c) 2008 Tom Insam
 - Copyright (c) 2008 tsailipu
 - Copyright (c) 2009-2012 Aaron Quint
 - Copyright (c) 2009 Anders Conbere
-- Copyright (c) 2009 Bill Kocik
-- Copyright (c) 2009 Darcy Laycock
+- Copyright (c) 2009-2010 andrehjr
+- Copyright (c) 2009 Brett Gibson
+- Copyright (c) 2009 chadisfaction
+- Copyright (c) 2009-2010 Darcy Laycock
 - Copyright (c) 2009 Eric Hartmann
 - Copyright (c) 2009 Greg Weber
+- Copyright (c) 2009 Hannes Tydén
+- Copyright (c) 2009 Jeff Siegel
+- Copyright (c) 2009 Jimmy Zimmerman
+- Copyright (c) 2009 kellan@pobox.com
 - Copyright (c) 2009 Laszlo Bacsi
+- Copyright (c) 2009 Marcos Wright Kuhns
 - Copyright (c) 2009 Marshall Huss
 - Copyright (c) 2009 Matt Sanford
+- Copyright (c) 2009 Matt Wood
 - Copyright (c) 2009 Neill Pearman
+- Copyright (c) 2009 Philip (flip) Kromer
 - Copyright (c) 2009 Seth Cousins
+- Copyright (c) 2009 Tristan Groléat
+- Copyright (c) 2009 Winston Tsang
+- Copyright (c) 2009 Xavier Shay
 - Copyright (c) 2009 Yoan Blanc
-- Copyright (c) 2010 andrehjr
+- Copyright (c) 2009 Yu-Shan Fung
 - Copyright (c) 2010 Brian Finney
 - Copyright (c) 2010 ecavazos
+- Copyright (c) 2010 Hans de Graaff
+- Copyright (c) 2010 Howard Yeh
+- Copyright (c) 2010 ichverstehe
+- Copyright (c) 2010 Jakub Suder
 - Copyright (c) 2010 Joshua Hull
+- Copyright (c) 2010 Juris Galang
 - Copyright (c) 2010 Marsh Gardiner
 - Copyright (c) 2010 Michael Reinsch
 - Copyright (c) 2010 Sean Cribbs
 - Copyright (c) 2010 Steven Parkes
+- Copyright (c) 2010 will bailey
 - Copyright (c) 2010 成田 一生
+- Copyright (c) 2011 Aidan Feldman
+- Copyright (c) 2011 Anton Panasenko
+- Copyright (c) 2011 Ian Taylor
+- Copyright (c) 2011 Jakub Kuźma
+- Copyright (c) 2011 Kim Ahlström
+- Copyright (c) 2011 Mattias Petter Johansson
+- Copyright (c) 2011 niedhui
+- Copyright (c) 2011 Roger Smith
 - Copyright (c) 2011 Shaliko Usubov
+- Copyright (c) 2012 Ankur Sethi
 - Copyright (c) 2012 Ernie Miller
 - Copyright (c) 2012 Jonathon M. Abbott
 - Copyright (c) 2012 Richard Huang
 - Copyright (c) 2012 rick
 - Copyright (c) 2012 Steven Hammond
+- Copyright (c) 2013 Chad Feller
 - Copyright (c) 2013 Craig Walker
+- Copyright (c) 2013 Evan Arnold
+- Copyright (c) 2013 Josh J.
+- Copyright (c) 2013 Khaja Minhajuddin
 - Copyright (c) 2013 Khem Veasna
+- Copyright (c) 2013 r-stu31
 - Copyright (c) 2014 Brian John
-- Copyright (c) 2014 Michal Papis
+- Copyright (c) 2014 Clif Reeder
+- Copyright (c) 2014 Jonathan Camenisch
+- Copyright (c) 2014, 2016-2017 Michal Papis
 - Copyright (c) 2014 raeno
+- Copyright (c) 2015 Danil Vlasov
+- Copyright (c) 2015 Felix Bünemann
 - Copyright (c) 2015 jremmen
 - Copyright (c) 2015 Kevin Hughes
+- Copyright (c) 2015, 2017, 2020-2021, 2026 Khem
+- Copyright (c) 2016 Akira Matsuda
+- Copyright (c) 2016 Arthur Nogueira Neves
+- Copyright (c) 2016 Confiks
 - Copyright (c) 2016 Eric True
-- Copyright (c) 2016-2017 James Pinto
+- Copyright (c) 2016 Harald Sitter
+- Copyright (c) 2016-2017, 2021 James Pinto
 - Copyright (c) 2016 jianben
+- Copyright (c) 2016 midchildan
 - Copyright (c) 2016 Nik Wakelin
+- Copyright (c) 2016 Robert Reiz
+- Copyright (c) 2016 Sergio Gil
+- Copyright (c) 2017 Charlie Somerville
 - Copyright (c) 2017 Ondrej Prazak
+- Copyright (c) 2017 Sam Jewell
+- Copyright (c) 2018 goutham
 - Copyright (c) 2018 Nicholas Souphandavong
 - Copyright (c) 2018 Yvonne
 - Copyright (c) 2019 Agora@Ubuntu-dev
+- Copyright (c) 2019, 2021-2022, 2024-2026 Peter H. Boling
 - Copyright (c) 2019 Shohei Maeda
-- Copyright (c) 2020-2021, 2026 Khem
 - Copyright (c) 2021 Chuck Remes
-- Copyright (c) 2021 iamibi
+- Copyright (c) 2021, 2026 iamibi
 - Copyright (c) 2021 Jeremy Sioui
+- Copyright (c) 2021 Justin Workman
 - Copyright (c) 2021 Nick Morgan
-- Copyright (c) 2021-2022, 2025-2026 Peter H. Boling
+- Copyright (c) 2021 Pavel Lobashov
 - Copyright (c) 2021 Richard Vowles
-- Copyright (c) 2022 Shalvah
+- Copyright (c) 2022 shalvah
 - Copyright (c) 2024-2025 Annibelle Boling
-- Copyright (c) 2025 Aboling0
+- Copyright (c) 2024 Michael Scrivo
+- Copyright (c) 2025 Lars Kanis
 - Copyright (c) 2026 David Varga
-- Copyright (c) 2026 StepSecurity Bot
+- Copyright (c) 2026 Mubelotix
+- Copyright (c) 2026 Richard Desmarais
+- Copyright (c) 2026 Tonguechaude

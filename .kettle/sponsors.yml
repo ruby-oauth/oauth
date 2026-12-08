@@ -1,0 +1,6 @@
+# kettle-sponsors configuration. Managed independently of kettle-jem.
+sponsors:
+- name: SerpApi
+  target_href: https://serpapi.com
+  since: '2026-01-01'
+  logo: https://serpapi.com/assets/media_kit/logo-with-wordmark.svg

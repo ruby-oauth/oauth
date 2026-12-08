@@ -144,12 +144,14 @@ jobs:
       - name: Setup the baseline's Ruby
         id: baseline-ruby
         if: steps.baseline.outputs.ruby != ''
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
+        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
         with:
           ruby-version: ${{ steps.baseline.outputs.ruby }}
           # The bundle for this Ruby too, which the baseline's workers load.
           # (Gems installed for one Ruby version don't load on another.)
           bundler-cache: true
+          manual-compatibility-bundle: true
+          gem-install-retries: 7
 
       - name: Link the baseline's Ruby where Duel finds it
         if: steps.baseline.outputs.ruby != ''
@@ -161,9 +163,11 @@ jobs:
 
       # The candidate's Ruby, from its version file (the same one Duel reads)
       - name: Setup Ruby & RubyGems
-        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
+        uses: appraisal-rb/setup-ruby-flash@ebd0a808575303c9a095ada62f54eb34ebc373a8 # v2.17
         with:
           bundler-cache: true
+          manual-compatibility-bundle: true
+          gem-install-retries: 7
 
       # Against the branch it targets for a pull request, the queue's base
       # for a merge queue, what was there before for a push (or as

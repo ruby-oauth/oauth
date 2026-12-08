@@ -27,27 +27,61 @@ Please file a bug if you notice a violation of semantic versioning.
   schedule, the last release, and `rake duel` compares local changes, with
   the benchmarks in `duel/`.
 
+- kettle-jem-template-20261206-002 - New optional `templates.include` / `templates.exclude` config keys layer durable per-project deviations over the template profile's default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (`exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]`) without the profile sync restoring them.
+
 ### Changed
 
-- [kc] kettle-jem/prepare: updated 17 project files since the last release:
-  - dependencies (17)
-
-- [kc] kettle-jem/template: updated 51 project files since the last release:
+- [kc] kettle-jem/template: updated 82 project files since the last release:
   - code and tests (2)
-  - dependencies (14)
-  - documentation (1)
-  - other (3)
-  - workflows (31)
+  - configuration (1)
+  - dependencies (32)
+  - documentation (3)
+  - other (10)
+  - workflows (34)
+
+- kettle-jem-template-20261203-002 - Updated `CODE_OF_CONDUCT.md` and README
+  badges from Contributor Covenant 2.1 to Contributor Covenant 3.0.
+- kettle-jem-template-20261203-003 - Moved README Corporate Sponsorship
+  into its own un-gated `## 🏢 Corporate Sponsorship` section so non-MIT
+  projects also display corporate sponsor cards.
+- kettle-jem-template-20261203-004 - Development Gemfiles now pass
+  `relative_paths: true` to `nomono` (`>= 1.1.20`) so sibling `Gemfile.lock`
+  PATH remotes stay relative and checkout-independent.
+- kettle-jem-template-20261203-006 - Trimmed generated `AGENTS.md` to ~4k
+  characters by removing duplicate sections, a hardcoded local path, and
+  IDE-specific tool names.
+- kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
+  Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
+  (with `fail-fast: false` and `Jitujoshi71/soft-fail`) so macOS runner starvation does not turn the Current MRI badge red.
+- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
+  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
+- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
+  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
+- kettle-jem-template-20261206-001 - The modular templating Gemfile now admits `tree_sitter_language_pack` 2.x
+  (default requirements `"< 3", ">= 1.16.2"`, was `"~> 1.16", ">= 1.16.2"`), so bundles resolve the TSLP 2.0 alef-generated native binding; TSLP 2.0 requires Ruby >= 3.3, so older Rubies keep resolving 1.x.
+- kettle-jem-template-20261207-001 - Documented the changelog and release policy in `AGENTS.md`: user-facing changes require an `## [Unreleased]` entry in `CHANGELOG.md` in the same PR (added via `bundle exec kettle-changelog --add-unreleased-entry`, the only approved method), purely internal changes need no entry, and no release should be proposed or cut when `## [Unreleased]` is empty.
 
 ### Deprecated
 
 ### Removed
+
+- kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
+  and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
+  Vulnerability Reporting.
 
 ### Fixed
 
 - Ruby 4.0 compatibility: no longer calls `CGI.parse`, which Ruby 4.0 stopped shipping. Affects `OAuth::Consumer#token_request` and the curb, em-http, net_http, rest-client and typhoeus request proxies ([#424][424] by @Tonguechaude)
 
 - ActionController request proxy now uses `OAuth::Helper.form_unescape` instead of `CGI.unescape`, so `lib/` has no remaining `CGI` usage; the CGI-independence spec now guards every `CGI.*` call, not just `CGI.parse` ([#425][425] by @pboling)
+
+- kettle-jem-template-20261207-002 - Direct-sibling dependency blocks in generated `Gemfile`s indent the nomono bootstrap consistently with the enclosing `if` block; previously only its first line inherited indentation and the rest rendered flush-left, producing `Layout/IndentationConsistency` and `Layout/CommentIndentation` findings.
+
+- kettle-jem-template-20261207-003 - Generated `gemfiles/modular/templating.gemfile` aligns the TSLP requirement branch with the project layout style (indented bodies, aligned `else`/`end`, no space inside hash braces).
+
+- kettle-jem-template-20261207-004 - Generated `gemfiles/modular/style_local.gemfile` no longer ends its `local_gem_requirements` hash with a trailing comma (`Style/TrailingCommaInHashLiteral`).
+
+- kettle-jem-template-20261207-005 - Generated `.simplecov` uses `SimpleCov::Configuration.method_defined?(:cover)`, satisfying RuboCop's `Style/ModuleMemberExistenceCheck`.
 
 ### Security
 
