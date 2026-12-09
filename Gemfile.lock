@@ -334,7 +334,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    nomono (1.1.23)
+    nomono (1.1.24)
       version_gem (~> 1.1, >= 1.1.17)
     oauth-tty (1.0.13)
       anonymous_loader (~> 0.1, >= 0.1.3)
@@ -710,7 +710,7 @@ DEPENDENCIES
   kramdown-parser-gfm (~> 1.1)
   mocha
   mutex_m (~> 0.2)
-  nomono (~> 1.1, >= 1.1.23)
+  nomono (~> 1.1, >= 1.1.24)
   oauth!
   ostruct (~> 0.6, >= 0.6.1)
   rack (>= 2.0.0)
@@ -765,7 +765,7 @@ CHECKSUMS
   bash-merge (8.0.0) sha256=58b00436c09818ffd0afe9f2b7af4fb3990441ae8f7bfbada9929a72f514b7d8
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
-  bundler (4.1.1) sha256=7a76aebebc2e476cbc1e11314200d7fe83c7398d6930f1d048e4d3dd2d0e93e3
+  bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
   bundler-audit (0.9.3) sha256=81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9
   cgi (0.5.2) sha256=61ca30298171190fd4fa0d8018e57ada456eae9b7a2b78526debf7f0a0e6f8bb
   citrus (3.0.2) sha256=4ec2412fc389ad186735f4baee1460f7900a8e130ffe3f216b30d4f9c684f650
@@ -855,7 +855,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-darwin) sha256=508e81e8c5f84aaa240dce981bf1c43faae60808726f0ce7024ee92effc5cafe
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
-  nomono (1.1.23) sha256=cbaa6e8f182e8e611f281b19da9f5560ce6acc0f8969efd67fbccd8ee75bc13f
+  nomono (1.1.24) sha256=f6b0da7c91c7f39476c3ea618cb0faa2ba4d601c6ff474524a5905f9acada16b
   oauth (1.1.9)
   oauth-tty (1.0.13) sha256=71ad5f93ceea6fd21fe9a731dc02a4b892c5de9d77e0b303e81bd73f9daeb4a3
   openssl (4.0.2) sha256=1037ad2868ae58df9ad917891c0c0f9815a1172f6846d4bcdd508e4c2ee747c2
@@ -978,4 +978,4 @@ CHECKSUMS
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
 
 BUNDLED WITH
-  4.1.1
+  4.1.2
