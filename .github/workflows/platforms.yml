@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   test:
-    if: "github.event_name != 'push' || (!contains(github.event.head_commit.message, '[ci skip]') && !contains(github.event.head_commit.message, '[skip ci]'))"
+    if: "(github.event_name != 'push' || (!contains(github.event.head_commit.message, '[ci skip]') && !contains(github.event.head_commit.message, '[skip ci]'))) && (github.event_name != 'pull_request' || startsWith(github.head_ref, 'platforms/') || startsWith(github.head_ref, 'macos/') || startsWith(github.head_ref, 'windows/') || startsWith(github.head_ref, 'feature/release') || startsWith(github.event.pull_request.title, 'Release '))"
     name: Specs ${{ matrix.os }} ${{ matrix.ruby }}@${{ matrix.appraisal }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -134,7 +134,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Ruby & RubyGems
-        uses: appraisal-rb/setup-ruby-flash@b04c0c9f2e443c909968abc828a0b53e77567cf9 # v2.15
+        uses: appraisal-rb/setup-ruby-flash@1c8e0eda57156689b08781674fdca1d913f3c03f # v2.18
         with:
           ruby-version: ${{ matrix.ruby }}
           rubygems: ${{ matrix.rubygems }}
