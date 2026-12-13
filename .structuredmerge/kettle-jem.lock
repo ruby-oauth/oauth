@@ -10,6 +10,7 @@ template_state:
     kettle-jem/template:
     - ".git-hooks/commit-msg"
     - ".git-hooks/commit-subjects-goalie.txt"
+    - ".github/COPILOT_INSTRUCTIONS.md"
     - ".github/copilot_instructions.md"
     - ".github/workflows/coverage.yml"
     - ".github/workflows/current.yml"
@@ -41,7 +42,9 @@ template_state:
     - ".kettle/sponsors.yml"
     - ".simplecov"
     - ".structuredmerge/kettle-jem.yml"
+    - ".yardopts"
     - AGENTS.md
+    - Appraisal.root.gemfile
     - Appraisals
     - CODE_OF_CONDUCT.md
     - CONTRIBUTING.md
