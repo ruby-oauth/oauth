@@ -87,6 +87,7 @@ template_state:
     - gemfiles/ruby_3_3.gemfile
     - gemfiles/ruby_3_4.gemfile
     - oauth.gemspec
+    - sig/oauth.rbs
   config_defaults:
     patterns:
     - path: certs/**
